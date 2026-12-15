@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "冻结稿的零次迭代是恒等，印本从第 1 步开始列记。正步数下两个记法相同。",
+      "clause": "totient-iteration",
+      "conclusion": "最大素因子作用于 φ 的第 k(n) 次迭代值，恰与冻结稿的下标一致。",
+      "definitions": "Lean 函数迭代从恒等函数的第零次开始，后续递推调用 Mathlib 的 Nat.totient。",
+      "dependencies": "对应 Target.lean 第 17 行的函数迭代记号及第 1 行的 Mathlib 导入。",
+      "hypotheses": "目标集合中的初值 n≥2，正整数的欧拉函数值仍然是正整数。",
+      "nonvacuity": "取任意 n≥2 和步数 1 就得到印本的普通 Euler φ(n)，轨道到达 1 后仍有定义。",
+      "quantifiers": "每个初值使用对应的自然数步数，递推对全部非负步成立。",
+      "scope_and_credit": "原始迭代记法位于 ErGr80 印本第 80 页下半部第 9 节首段。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对数迭代的例子可在充分大 n 处取 ⌊log log n⌋，有限处选任意自然数。",
+      "clause": "divergent-iteration-count",
+      "conclusion": "较慢步数已满足的最大素因子上界，可沿每条轨道传给较大的步数，有限前缀不改密度。",
+      "definitions": "Tendsto k atTop atTop 表示整数步数随初值普通发散，容许任意慢增及局部回落。",
+      "dependencies": "同一正整数上每次 Euler 迭代不增加最大素因子，此性质把慢步数的结论传给所有发散上限。",
+      "hypotheses": "步数函数只有趋于无穷这一条件。较慢步数和任何在其上方的步数受同一单调性约束。",
+      "nonvacuity": "k(n)=n 给出一个发散实例，取整后的 log log n 给出较慢的发散实例。",
+      "quantifiers": "对每个 k:ℕ→ℕ，任给固定门槛 K，都存在 N₀ 使所有 n≥N₀ 满足 k(n)≥K。",
+      "scope_and_credit": "ErGr80 印本第 81 页的 “as slowly as we please” 对应此量词。Plasma 命题 7.1 明确采用任意发散函数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=1 的约定使稳定在 1 的轨道有正的 P⁺，并使 log P⁺ 在该处为零。",
+      "clause": "largest-prime-factor",
+      "conclusion": "每个 m≥2 返回它的最大素因子，m=1 时空筛选的结果经 max 1 给出 1。",
+      "definitions": "range (m+1) 枚举 0 至 m，筛出素数且整除 m，sup id 求最大值，再与 1 取最大。",
+      "dependencies": "定义位于 Target.lean 第 6–7 行，使用自然数素性、整除和有限集合上确界。",
+      "hypotheses": "所有轨道值都为正整数。m≥2 时存在素因子，而且每个素因子均不超过 m。",
+      "nonvacuity": "合数 12 的筛选留下 2 和 3，因此定义在这个例子返回 3。",
+      "quantifiers": "定义针对每个正整数迭代值，m≥2 时取所有素因子的最大者。",
+      "scope_and_credit": "ErGr80 印本第 81 页使用 P 表示最大素因子。Plasma 第 7 节给出 P⁺(1)=1 的同一约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等号点归入坏集。指数折半给出严格余量，收紧不等号与引入任意正倍率均不损失范围。",
+      "clause": "strict-size-threshold",
+      "conclusion": "指定好集密度为 1。若对数比至多 ε/2，则充分大 n 上 P⁺≤n^(ε/2)<η n^ε。反向可取 η=1。",
+      "definitions": "整数 P⁺ 与初值 n 转成实数。右侧为实数正幂乘以 η，集合使用严格小于。",
+      "dependencies": "书面推导使用 FKL 定理 5 的固定步数估计，再用单调性和 n>√x 处理移动阈值。",
+      "hypotheses": "n 至少为 2，故 log n 为正且幂具有正基数。两个参数各为任意正实数。",
+      "nonvacuity": "当 k(n) 足够使迭代到 1 后，右侧最终大于 1，对每对正参数均可检验阈值。",
+      "quantifiers": "固定任意发散的 k 后，每个 ε>0 和每个 η>0 均对应一个好集及其自然密度极限。",
+      "scope_and_credit": "本条是 ErGr80 第 81 页小 o 猜想的阈值表述。Plasma 第 7 节命题 7.1 给出等价的对数归一化。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "把 n<N 改作 n≤N 或去掉 0、1 只改变有限个计数项，所用极限相同。",
+      "clause": "natural-density",
+      "conclusion": "比例趋于 1 即坏集计数为 o(N)。对数比版本可通过对阈值的对角选择得到单个密度一集合。",
+      "definitions": "Set.Iio N 在 ℕ 上含 0 至 N−1，基数为 N。交集的 ncard 计数和分母均进入实数除法。",
+      "dependencies": "Target.lean 第 9–10 行直接定义密度，使用 Set.Iio、ncard 和 ℝ 上的 Tendsto。",
+      "hypotheses": "截断取自然数且最终为正，实数极限对任意固定有限前缀的改动不敏感。",
+      "nonvacuity": "分母 N 对所有正 N 非零，且整个自然数区间的相对计数恒为 1。",
+      "quantifiers": "对每个已固定的 k、ε、η，在整数截断 N 趋于无穷时计算好集比例。",
+      "scope_and_credit": "与冻结稿第 13、35 行的计数约定及 Plasma 命题 7.1 的自然密度口径一致。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "10386cf7510754d7f74d7435d12f3bea0a9fed64b12facc95600ba1128ee6f42",
+  "repository": "lean4human/L4H-20261215-033752-2880-LargestPrimeFactorsOfArbitrarilySlowTotientIterates",
+  "reviewer_operation": "site-review-I5b2ADdpPFJB3IObxjz_gg52XMcP2r8Fd6aSQwVqMzE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ErGr80 第 81 页首段末句给出了足以固定正反两个方向的完整猜想。P⁺ 沿轨道不增，将任意慢解释为每个发散增长上限下存在一个最终不超过它的发散步数，则较慢步数的密度结论传给给定上限，反向取给定上限自身。对固定步数函数，在所有正指数下的幂界等价于非负对数比趋于零。对数比在密度中趋零可通过可数阈值与递增截断点取得一个密度一集合，使该比值沿集合趋零。取指数折半可同时恢复每个正容差和严格不等式。反过来，若某 k、ε、η 的好集未趋于密度一，其坏集必有正上密度，足以否定该猜想。原文的相邻开放式提问和两个高度分问各有独立的问法和判定对象。",
+  "source_digest": "78050e583cdff28eef5c0e75d1d8010f8283158ae34354feb11230d517326db9",
+  "target_id": "proposition"
+}
