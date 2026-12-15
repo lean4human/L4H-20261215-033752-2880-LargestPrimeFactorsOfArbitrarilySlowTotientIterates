@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-033752-2880-LargestPrimeFactorsOfArbitrarilySlowTotientIterates",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cef9b48b9d89f00adb0a8fe452edd55bf7ed91bcb6347a84ca840efe9df9c77b",
+      "source": {
+        "revision": "8d9bb68fee7f5d17d57dfebba4001d0f4e875d60",
+        "path": "README.md",
+        "sha256": "d9ddf0177a9273b7d2ee74fabc0becd53e4035e7de40d6ef5d7986e18339343e",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Erdős and Graham (1980), Section 9, printed pages 80–81. Conjectural sentence beginning “Presumably” in the opening paragraph of page 81.",
+        "prior_credit": "Erdős and Graham record the conjectural assertion in their 1980 book. Erdős, Granville, Pomerance and Spiro posed a related upper-density formulation in 1990. Ford, Konyagin and Luca proved the fixed-iteration estimate in 2010. Plasma AI’s Proposition 7.1 gives the deduction for every diverging iteration count."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $k\\colon\\mathbb{N}\\to\\mathbb{N}$ be any iteration count with $k(n)\\to\\infty$, with no lower bound on its growth rate. Does the largest prime factor of $\\varphi_{k(n)}(n)$ satisfy $P^+(\\varphi_{k(n)}(n))=o(n^\\varepsilon)$ in natural density for every $\\varepsilon>0$? Explicitly, for every $\\varepsilon>0$ and $\\eta>0$, the proposed condition is that $$\\{n\\ge 2:P^+(\\varphi_{k(n)}(n))<\\eta n^\\varepsilon\\}$$ has natural density one.",
+          "title": "Largest prime factors of arbitrarily slow totient iterates",
+          "value": "This conjecture asks whether typical totient iterates lose all prime factors of polynomial size even when the number of steps grows arbitrarily slowly."
+        },
+        "zh": {
+          "statement": "设 $k\\colon\\mathbb{N}\\to\\mathbb{N}$ 是任意满足 $k(n)\\to\\infty$ 的迭代步数，增长速度可以任意慢。对每个 $\\varepsilon>0$，迭代值 $\\varphi_{k(n)}(n)$ 的最大素因子是否都满足 $P^+(\\varphi_{k(n)}(n))=o(n^\\varepsilon)$，其中小 $o$ 按自然密度理解？具体来说，猜想要求对每个 $\\varepsilon>0$ 及 $\\eta>0$，集合 $$\\{n\\ge 2:P^+(\\varphi_{k(n)}(n))<\\eta n^\\varepsilon\\}$$ 都具有自然密度一。",
+          "title": "任意慢增步数下欧拉函数迭代值的最大素因子",
+          "value": "这个猜想刻画了迭代步数即使增长得任意慢，典型的欧拉函数迭代值是否也会失去所有达到多项式量级的素因子。"
+        }
+      }
+    }
+  }
 }
