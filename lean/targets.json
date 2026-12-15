@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cef9b48b9d89f00adb0a8fe452edd55bf7ed91bcb6347a84ca840efe9df9c77b",
-      "source": {
-        "revision": "f8d61e8e6725e4cee624206446cd2644490567ba",
-        "path": "README.md",
-        "sha256": "78050e583cdff28eef5c0e75d1d8010f8283158ae34354feb11230d517326db9",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Erdős and Graham (1980), Section 9, printed pages 80–81. Conjectural sentence beginning “Presumably” in the opening paragraph of page 81.",
-        "prior_credit": "Erdős and Graham record the conjectural assertion in their 1980 book. Erdős, Granville, Pomerance and Spiro posed a related upper-density formulation in 1990. Ford, Konyagin and Luca proved the fixed-iteration estimate in 2010. Plasma AI’s Proposition 7.1 gives the deduction for every diverging iteration count."
-      },
       "reading": {
         "en": {
           "statement": "Let $k\\colon\\mathbb{N}\\to\\mathbb{N}$ be any iteration count with $k(n)\\to\\infty$, with no lower bound on its growth rate. Does the largest prime factor of $\\varphi_{k(n)}(n)$ satisfy $P^+(\\varphi_{k(n)}(n))=o(n^\\varepsilon)$ in natural density for every $\\varepsilon>0$? Explicitly, for every $\\varepsilon>0$ and $\\eta>0$, the proposed condition is that $$\\{n\\ge 2:P^+(\\varphi_{k(n)}(n))<\\eta n^\\varepsilon\\}$$ has natural density one.",
@@ -36,7 +23,44 @@
           "title": "任意慢增步数下欧拉函数迭代值的最大素因子",
           "value": "这个猜想刻画了迭代步数即使增长得任意慢，典型的欧拉函数迭代值是否也会失去所有达到多项式量级的素因子。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "初始有限个 n 可以有 k(n)=0，此时迭代为恒等。轨道到达 1 后保持 1 并有 P⁺(1)=1。n=0、1 的取舍和 N=0 的单个计数位置对密度极限没有影响。",
+        "correspondence": {
+          "conclusion": "满足 n≥2 且 P⁺(φ_{k(n)}(n))<η n^ε 的集合有自然密度一。这等价于对每个 ε 在自然密度意义下小 o，也等价于对每个 k 的对数比在某个自然密度一集合上趋于零。",
+          "correspondence": "冻结稿第 5、13、31、35 行与 Target.lean 第 6–18 行对应。指数余量把任意正指数的非严格幂界收紧为每个正 η 的严格界。最大素因子沿 Euler 迭代不增，因此任意慢的共初步数表述给出对每个发散步数函数的同一断言。",
+          "definitions": "印本第 80 页以 φ₁=φ 起步。冻结稿补上恒等的 φ₀，正步数迭代保持相同。P⁺ 取最大素因子并约定 P⁺(1)=1。自然密度按 0≤n<N 的计数除以 N。",
+          "hypotheses": "步数 k:ℕ→ℕ 普通趋于无穷，可非单调，ε 和 η 各为任意正实数。对固定 k，二者全称量化先于自然密度极限。",
+          "reviewer": "site-review-I5b2ADdpPFJB3IObxjz_gg52XMcP2r8Fd6aSQwVqMzE",
+          "scope": "审查对象为最大素因子的明确猜想。第 81 页相邻的迭代高度分布、正常阶及以 log log n 为例的开放式提问按其原有范围核过。固定 Plasma Lean 的解答声明覆盖高度分问及其定量估计。",
+          "source_statement": "ErGr80 第 9 节印本第 81 页首段末句，起于 “Presumably we can have k → ∞ as slowly as we please”，末尾要求对任意正指数几乎所有整数的最大素因子为 o(n^ε)。"
+        },
+        "dependencies": "Target.lean 导入 Mathlib 并使用 Nat.totient、函数迭代、实幂和有限区间计数。书面解答依赖 Ford、Konyagin 与 Luca 定理 5 和最大素因子的迭代单调性。本次按约定静态核对 Lean 文本。",
+        "domains": "n、N、k、迭代值、素因子均为自然数。指数、容差、幂的比较及密度极限使用实数。目标集合要求 n≥2，totient 的该轨道保持正值。",
+        "evidence": {
+          "audit_sha256": "7fca8056d6f39d772a306b5b047ca8da218400288ef335cf4ca57302d1cacdd9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "10386cf7510754d7f74d7435d12f3bea0a9fed64b12facc95600ba1128ee6f42"
+        },
+        "nonvacuity": "发散步数可以取 n，也可以取充分大 n 时的 ⌊log log n⌋，并可任意指定其有限前缀。指数与容差均有正实数取值，目标对它们逐一要求密度一。",
+        "preparer": "site-publication-f8d61e8e6725e4cee624206446cd2644490567ba",
+        "reviewer": "site-review-I5b2ADdpPFJB3IObxjz_gg52XMcP2r8Fd6aSQwVqMzE",
+        "source_sha256": "78050e583cdff28eef5c0e75d1d8010f8283158ae34354feb11230d517326db9",
+        "target_digest": "cef9b48b9d89f00adb0a8fe452edd55bf7ed91bcb6347a84ca840efe9df9c77b"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Erdős and Graham (1980), Section 9, printed pages 80–81. Conjectural sentence beginning “Presumably” in the opening paragraph of page 81.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham record the conjectural assertion in their 1980 book. Erdős, Granville, Pomerance and Spiro posed a related upper-density formulation in 1990. Ford, Konyagin and Luca proved the fixed-iteration estimate in 2010. Plasma AI’s Proposition 7.1 gives the deduction for every diverging iteration count.",
+        "revision": "f8d61e8e6725e4cee624206446cd2644490567ba",
+        "sha256": "78050e583cdff28eef5c0e75d1d8010f8283158ae34354feb11230d517326db9"
+      },
+      "state": "ready",
+      "target_digest": "cef9b48b9d89f00adb0a8fe452edd55bf7ed91bcb6347a84ca840efe9df9c77b"
     }
   }
 }
